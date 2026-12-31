@@ -199,6 +199,8 @@ function sizeField() {
 function reveal() {
   if (mode.type === 'idle') return;
   const f = field.getBoundingClientRect(), s = scroller.getBoundingClientRect();
+  // In an item taller than the screen, leave the view on the cursor unless it is at the end.
+  if (f.height > s.height && field.selectionEnd < field.value.length) return;
   if (f.bottom > s.bottom) scroller.scrollTop += f.bottom - s.bottom + 8;
   else if (f.top < s.top) scroller.scrollTop -= s.top - f.top;
 }
@@ -252,7 +254,7 @@ notes.addEventListener('click', e => {
   } else if (tail) {
     write({ type: 'add', list: tail.dataset.list, created: Number(tail.dataset.created) });
   } else {
-    newList();
+    field.blur(); // blank space only puts the keyboard away
   }
 });
 $('top').addEventListener('click', () => { if (view === 'note') newList(); });

@@ -51,8 +51,8 @@ body { color: #e8eef2; font: 18px -apple-system, system-ui, sans-serif; -webkit-
 .tail::after { position: absolute; left: 32px; right: 32px; top: 40px; }
 .split { margin: 20px 32px; }
 
-.times { display: block; font-size: 13px; line-height: 18px; color: #7f8b92; text-decoration: none; }
-.done .text { color: #8b959b; text-decoration: line-through; }
+.times { display: block; font-size: 13px; line-height: 18px; text-decoration: none; }
+.done .text { text-decoration: line-through; }
 
 .zone { position: absolute; top: 0; height: calc(var(--st) + 56px); z-index: 4; cursor: pointer; }
 #top { left: 0; right: 88px; }
