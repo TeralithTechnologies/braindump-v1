@@ -1,8 +1,8 @@
 // Offline copy of the app's code. Notes are never stored here.
 // Raise the number on every release. Other apps may share this web address,
 // so only caches with our own prefix and suffix are ever removed.
-const CACHE = 'braindump-shell-1-v1';
-const FILES = ['./', 'index.html', 'faceid-test.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
+const CACHE = 'braindump-shell-2-v1';
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE)

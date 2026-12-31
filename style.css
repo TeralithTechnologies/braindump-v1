@@ -1,0 +1,63 @@
+:root { --st: env(safe-area-inset-top, 0px); --sb: env(safe-area-inset-bottom, 0px); }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body { color: #e8eef2; font: 18px -apple-system, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+#app { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; overflow: hidden; background: #000; }
+#app, #app * { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#app textarea { -webkit-user-select: text; user-select: text; }
+[hidden] { display: none !important; }
+
+/* Border: below the camera cutout, above the home bar, inside the rounded corners.
+   Kept 4px from the sides so its tick marks stay clear of the text. */
+#border {
+  position: absolute; left: 4px; top: var(--st); z-index: 3;
+  width: calc(100% - 8px); height: calc(100% - var(--st) - max(18px, var(--sb) - 16px));
+  overflow: visible; pointer-events: none;
+  animation: breathe 4s ease-in-out infinite; transition: filter .35s;
+  filter: brightness(.95) drop-shadow(0 0 3px rgba(79,216,255,.8));
+}
+#border.active { filter: brightness(1.5) drop-shadow(0 0 3px #4fd8ff) drop-shadow(0 0 9px #4fd8ff); }
+@keyframes fk1 { 0%,100% { opacity: 1 } 46% { opacity: .9 } 48% { opacity: .15 } 51% { opacity: .8 } 53% { opacity: .3 } 56% { opacity: 1 } }
+@keyframes fk2 { 0%,100% { opacity: .35 } 40% { opacity: .1 } 70% { opacity: .55 } }
+@keyframes fk3 { 0%,100% { opacity: .9 } 20% { opacity: .3 } 60% { opacity: .75 } }
+@keyframes drift { to { stroke-dashoffset: -64 } }
+.fk1 { animation: fk1 5.3s infinite } .fk2 { animation: fk2 3.7s ease-in-out infinite } .fk3 { animation: fk3 7.1s ease-in-out infinite } .drift { animation: drift 6s linear infinite }
+@keyframes breathe { 0%,100% { opacity: .6 } 50% { opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .fk1, .fk2, .fk3, .drift { animation: none !important }
+  [data-glow] { animation: none !important; transition: none !important }
+}
+
+#scroller {
+  position: absolute; left: 0; right: 0; top: calc(var(--st) + 56px); bottom: calc(var(--sb) + 16px);
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+#scroller { scrollbar-width: none; }
+#scroller::-webkit-scrollbar { display: none; }
+#notes, #history { box-sizing: border-box; position: relative; min-height: 100%; padding-bottom: 40vh; cursor: pointer; }
+
+.row { box-sizing: border-box; min-height: 44px; padding: 9px 32px; line-height: 26px; overflow-wrap: anywhere; white-space: pre-wrap; touch-action: pan-y; }
+#field {
+  display: block; box-sizing: border-box; width: 100%; height: 44px; margin: 0; padding: 9px 32px;
+  background: transparent; border: 0; border-radius: 0; outline: none; resize: none; overflow: hidden;
+  color: #fff; caret-color: #fff; font: inherit; line-height: 26px;
+}
+#field.idle { position: absolute; top: 0; left: 0; height: 1px; padding: 0; opacity: 0; pointer-events: none; }
+
+/* The space just under a list, then its divider. */
+.tail { height: 49px; position: relative; }
+.tail::after, .split {
+  content: ""; display: block; height: 1px; background: linear-gradient(90deg, transparent, #4fd8ff, transparent);
+}
+.tail::after { position: absolute; left: 32px; right: 32px; top: 40px; }
+.split { margin: 20px 32px; }
+
+.times { display: block; font-size: 13px; line-height: 18px; color: #7f8b92; text-decoration: none; }
+.done .text { color: #8b959b; text-decoration: line-through; }
+
+.zone { position: absolute; top: 0; height: calc(var(--st) + 56px); z-index: 4; cursor: pointer; }
+#top { left: 0; right: 88px; }
+#open-history { right: 0; width: 88px; }
+#close-history { left: 0; width: 88px; }
+
+#lock { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+#message { margin: 0 48px; text-align: center; line-height: 26px; }
